@@ -1,1 +1,1 @@
-Eventually I will put JavaDocs here.
+Javadocs hosted on this repository's Pages: [https://frankkormann.github.io/block-game/](https://frankkormann.github.io/block-game/)
