@@ -48,8 +48,8 @@ solution. This field should contain the path to a valid recording file.
 ### Rectangles
 
 A level's rectangles are declared in the `movingRectangles`, `walls`, `areas`,
-`goals`, and `hints` fields. Each of these fields corresponds to a list of
-rectangle objects of its type.
+and `hints` fields. Each of these fields corresponds to a list of rectangle
+objects of its type.
 
 <details>
 	<summary>Example</summary>
@@ -64,9 +64,6 @@ rectangle objects of its type.
 		...
 	],
 	"areas": [
-		...
-	],
-	"goals": [
 		...
 	],
 	"hints": [
@@ -86,6 +83,10 @@ direction of increasing *y* is downwards.
 
 Areas are special rectangles that apply an effect to all Moving Rectangles that
 are touching them.
+
+Switch Rectangles and Switch Areas are paired by their key. Whenever a Switch
+Area has a Moving Rectangle inside it, all Switch Rectangles that shares its key
+will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 
 <p align="center"><b>All rectangles</b></p>
 <table>
@@ -131,6 +132,24 @@ are touching them.
 	<tr>
 		<td>controlledByPlayer</td>
 		<td>(Optional) Set to "true" to enable player control</td>
+	</tr>
+</table>
+<p align="center"><b>Switch Rectangle</b></p>
+<table>
+	<tr>
+		<td><i>Description</i></td>
+		<td>Moving Rectangle that can have its collision with other Moving 
+			Rectangles turned on or off
+			<br><b>Inherits all properties from Moving Rectangle (see
+			above)</b></td>
+	</tr>
+	<tr>
+		<td>type</td>
+		<td>.SwitchRectangle</td>
+	</tr>
+	<tr>
+		<td>key</td>
+		<td>String value used to pair this with Switch Areas</td>
 	</tr>
 </table>
 
@@ -220,6 +239,22 @@ are touching them.
 		<td>Value of force to apply in the <i>y</i> dimension</td>
 	</tr>
 </table>
+<p align="center"><b>Goal Area</b></p>
+<table>
+	<tr>
+		<td><i>Description</i></td>
+		<td>Load the next level after a controllable Moving Rectangle has been
+			touching this for a long enough time</td>
+	</tr>
+	<tr>
+		<td>type</td>
+		<td>.GoalArea</td>
+	</tr>
+	<tr>
+		<td>nextLevel</td>
+		<td>Path to the next level's JSON</td>
+	</tr>
+</table>
 <p align="center"><b>Grow Area</b></p>
 <table>
 	<tr>
@@ -260,6 +295,21 @@ are touching them.
 		<td>Rate to decrease height in pixels per frame</td>
 	</tr>
 </table>
+<p align="center"><b>Switch Area</b></p>
+<table>
+	<tr>
+		<td><i>Description</i></td>
+		<td>Enable or disable paired Switch Rectangles</td>
+	</tr>
+	<tr>
+		<td>type</td>
+		<td>.SwitchArea</td>
+	</tr>
+	<tr>
+		<td>key</td>
+		<td>String value used to pair this with Switch Rectangles</td>
+	</tr>
+</table>
 
 <details>
 	<summary>Example</summary>
@@ -273,40 +323,6 @@ are touching them.
 	"height": 50,
 	"xGrowth": 0,
 	"yGrowth": 1
-}
-```
-</details>
-
-#### goals
-
-<p align="center"><b>Goal Area</b></p>
-<table>
-	<tr>
-		<td><i>Description</i></td>
-		<td>Load the next level after a controllable Moving Rectangle has been
-			touching this for a long enough time</td>
-	</tr>
-	<tr>
-		<td>type</td>
-		<td>.GoalArea</td>
-	</tr>
-	<tr>
-		<td>nextLevel</td>
-		<td>Path to the next level's JSON</td>
-	</tr>
-</table>
-
-<details>
-	<summary>Example</summary>
-	
-```
-{
-	"type": ".GoalArea",
-	"x": 280,
-	"y": 630,
-	"width": 50,
-	"height": 50,
-	"nextLevel": "/level_1.json"
 }
 ```
 </details>
