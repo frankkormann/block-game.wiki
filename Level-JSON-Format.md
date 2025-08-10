@@ -126,8 +126,8 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>color</td>
-		<td>One of BLACK, BLUE, GREEN, GRAY, ORANGE, RED, or PLAYER (dark blue
-			usually used for a controllable rectangle)</td>
+		<td>One of BLACK, BLUE, GRAY, GREEN, ORANGE, RED, or PLAYER
+			(dark blue usually used for a controllable rectangle)</td>
 	</tr>
 	<tr>
 		<td>controlledByPlayer</td>
@@ -138,10 +138,10 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 <table>
 	<tr>
 		<td><i>Description</i></td>
-		<td>Moving Rectangle that can have its collision with other Moving 
-			Rectangles turned on or off
-			<br><b>Inherits all properties from Moving Rectangle (see
-			above)</b></td>
+		<td>Moving Rectangle that can have its collision with other
+			Moving Rectangles turned on or off
+			<br><b>Inherits all non-type properties from Moving
+			Rectangle (see above)</b></td>
 	</tr>
 	<tr>
 		<td>type</td>
@@ -186,7 +186,8 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 		<td>One of STAY or PREVENT:
 			<ul>
 				<li>STAY: does not interact with window edges
-				<li>PREVENT: stops window edge from passing through it
+				<li>PREVENT: stops window edge from passing
+					through it
 			</ul>
 		</td>
 	</tr>
@@ -243,8 +244,8 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 <table>
 	<tr>
 		<td><i>Description</i></td>
-		<td>Load the next level after a controllable Moving Rectangle has been
-			touching this for a long enough time</td>
+		<td>Load the next level after a controllable Moving Rectangle has
+			been touching this for a long enough time</td>
 	</tr>
 	<tr>
 		<td>type</td>
@@ -259,8 +260,8 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 <table>
 	<tr>
 		<td><i>Description</i></td>
-		<td>Grow a smaller Moving Rectangle until it is as wide/tall as this
-			</td>
+		<td>Grow a smaller Moving Rectangle until it is as wide/tall as
+			this</td>
 	</tr>
 	<tr>
 		<td>type</td>
@@ -279,8 +280,8 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 <table>
 	<tr>
 		<td><i>Description</i></td>
-		<td>Shrink a larger Moving Rectangle until it is as wide/tall as this
-			</td>
+		<td>Shrink a larger Moving Rectangle until it is as wide/tall as
+			this</td>
 	</tr>
 	<tr>
 		<td>type</td>
@@ -305,6 +306,13 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 		<td>type</td>
 		<td>.SwitchArea</td>
 	</tr>
+	<tr>
+		<td>color</td>
+		<td>One of TRANSLUCENT_BLUE, TRANSLUCENT_GREEN,
+			TRANSLUCENT_ORANGE, TRANSLUCENT_PINK, TRANSLUCENT_RED,
+			or TRANSLUCENT_YELLOW
+			<br>The color is usually chosen to match the Switch
+			Rectangles which this is paired with</td>
 	<tr>
 		<td>key</td>
 		<td>String value used to pair this with Switch Rectangles</td>
@@ -336,7 +344,8 @@ invisible otherwise and always intangible.
 <table>
 	<tr>
 		<td><i>Description</i></td>
-		<td>Become visible to the player when they press the hint button</td>
+		<td>Become visible to the player when they press the hint
+			button</td>
 	</tr>
 	<tr>
 		<td>type</td>
@@ -344,8 +353,12 @@ invisible otherwise and always intangible.
 	</tr>
 	<tr>
 		<td>color</td>
-		<td>One of BLACK, BLUE, GREEN, GRAY, ORANGE, RED, or PLAYER (dark blue
-			usually for the player)</td>
+		<td>One of BLACK, BLUE, GRAY, GREEN, ORANGE, RED, PLAYER (dark
+			blue usually for the player), TRANSLUCENT_BLUE,
+			TRANSLUCENT_GREEN, TRANSLUCENT_ORANGE, TRANSLUCENT_PINK,
+			TRANSLUCENT_RED, or TRANSLUCENT_YELLOW
+			<br>The color is usually chosen to match the Moving
+			Rectangle or Area it is meant to represent</td>
 	</tr>
 </table>
 
