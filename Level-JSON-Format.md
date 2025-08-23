@@ -9,8 +9,6 @@ See `level_demo.json` for an example level that creates every type of rectangle.
 resources. In this document, "path" refers to a resource path which can
 be passed to
 [Class.getResource(String)](https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getResource-java.lang.String-).
-Newly created levels have to be put inside the `jar` file in order to be
-found by the program.
 
 ### Name, width, height
 
