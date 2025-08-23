@@ -169,12 +169,12 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 ```
 {
 	"type": "MovingRectangle",
-	"controlledByPlayer": "true",
 	"x": 250,
 	"y": 470,
 	"width": 20,
 	"height": 20,
-	"color": "PLAYER"
+	"color": "PLAYER",
+	"controlledByPlayer": true
 }
 ```
 </details>
