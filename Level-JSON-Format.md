@@ -40,10 +40,15 @@ bigger to accommodate its title bar and other decorations.
 ```
 </details>
 
-### Solution
+### Optional fields
 
-A level can have a `solution` field which is used to replay the puzzle's
-solution. This field should contain the path to a valid recording file.
+`solution`: path to a recording file which will be used to replay the puzzle's
+solution.
+
+`newTitle`: path to the level to use as the title screen.
+
+`popup`: message to display in a popup dialog box when the level is loaded for
+the first time.
 
 ### Rectangles
 
@@ -91,23 +96,23 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 <p align="center"><b>All rectangles</b></p>
 <table>
 	<tr>
-		<td>type</td>
+		<td>type (string)</td>
 		<td>Identifier for type of rectangle</td>
 	</tr>
 	<tr>
-		<td>x</td>
+		<td>x (int)</td>
 		<td><i>x</i> position</td>
 	</tr>
 	<tr>
-		<td>y</td>
+		<td>y (int)</td>
 		<td><i>y</i> position</td>
 	</tr>
 	<tr>
-		<td>width</td>
+		<td>width (int)</td>
 		<td>Width in the <i>x</i> dimension</td>
 	</tr>
 	<tr>
-		<td>height</td>
+		<td>height (int)</td>
 		<td>Height in the <i>y</i> dimension</td>
 	</tr>
 </table>
@@ -122,15 +127,15 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>type</td>
-		<td>.MovingRectangle</td>
+		<td>MovingRectangle</td>
 	</tr>
 	<tr>
-		<td>color</td>
+		<td>color (string)</td>
 		<td>One of BLACK, BLUE, GRAY, GREEN, ORANGE, RED, or PLAYER
 			(dark blue usually used for a controllable rectangle)</td>
 	</tr>
 	<tr>
-		<td>controlledByPlayer</td>
+		<td>controlledByPlayer (boolean)</td>
 		<td>(Optional) Set to "true" to enable player control</td>
 	</tr>
 </table>
@@ -145,11 +150,11 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>type</td>
-		<td>.SwitchRectangle</td>
+		<td>SwitchRectangle</td>
 	</tr>
 	<tr>
-		<td>key</td>
-		<td>String value used to pair this with Switch Areas</td>
+		<td>key (string)</td>
+		<td>Value used to pair this with Switch Areas</td>
 	</tr>
 </table>
 
@@ -158,7 +163,7 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	
 ```
 {
-	"type": ".MovingRectangle",
+	"type": "MovingRectangle",
 	"controlledByPlayer": "true",
 	"x": 250,
 	"y": 470,
@@ -179,10 +184,10 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>type</td>
-		<td>.WallRectangle</td>
+		<td>WallRectangle</td>
 	</tr>
 	<tr>
-		<td>resizeBehavior</td>
+		<td>resizeBehavior (string)</td>
 		<td>One of STAY or PREVENT:
 			<ul>
 				<li>STAY: does not interact with window edges
@@ -198,7 +203,7 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	
 ```
 {
-	"type": ".WallRectangle",
+	"type": "WallRectangle",
 	"x": 0,
 	"y": 0,
 	"width": 800,
@@ -218,26 +223,7 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>type</td>
-		<td>.AntigravityArea</td>
-	</tr>
-</table>
-<p align="center"><b>Force Area</b></p>
-<table>
-	<tr>
-		<td><i>Description</i></td>
-		<td>Apply a constant force to Moving Rectangles</td>
-	</tr>
-	<tr>
-		<td>type</td>
-		<td>.ForceArea</td>
-	</tr>
-	<tr>
-		<td>xForce</td>
-		<td>Value of force to apply in the <i>x</i> dimension</td>
-	</tr>
-	<tr>
-		<td>yForce</td>
-		<td>Value of force to apply in the <i>y</i> dimension</td>
+		<td>AntigravityArea</td>
 	</tr>
 </table>
 <p align="center"><b>Goal Area</b></p>
@@ -249,11 +235,16 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>type</td>
-		<td>.GoalArea</td>
+		<td>GoalArea</td>
 	</tr>
 	<tr>
-		<td>nextLevel</td>
+		<td>nextLevel (string)</td>
 		<td>Path to the next level's JSON</td>
+	</tr>
+	<tr>
+		<td>hasParticles (boolean)</td>
+		<td>Whether to display a particle explosion and sound effect on
+			level completion</td>
 	</tr>
 </table>
 <p align="center"><b>Grow Area</b></p>
@@ -265,15 +256,37 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>type</td>
-		<td>.GrowArea</td>
+		<td>GrowArea</td>
 	</tr>
 	<tr>
-		<td>xGrowth</td>
+		<td>xGrowth (int)</td>
 		<td>Rate to increase width in pixels/frame</td>
 	</tr>
 	<tr>
-		<td>yGrowth</td>
+		<td>yGrowth (int)</td>
 		<td>Rate to increase height in pixels/frame</td>
+	</tr>
+</table>
+<p align="center"><b>Image Area</b></p>
+<table>
+	<tr>
+		<td><i>Description</i></td>
+		<td>Display an image<br><b>Note: Does not need a width or height,
+			they are taken from the image</b></td>
+	</tr>
+	<tr>
+		<td>type</td>
+		<td>ImageArea</td>
+	</tr>
+	<tr>
+		<td>source (string)</td>
+		<td>Path to image to display</td>
+	</tr>
+	<tr>
+		<td>imitatedArea (Area)</td>
+		<td>Area object which this will imitate the effects of. The
+			imitated Area does not need x, y, width, or height
+			values.</td>
 	</tr>
 </table>
 <p align="center"><b>Shrink Area</b></p>
@@ -285,14 +298,14 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>type</td>
-		<td>.ShrinkArea</td>
+		<td>ShrinkArea</td>
 	</tr>
 	<tr>
-		<td>xShrink</td>
+		<td>xShrink (int)</td>
 		<td>Rate to decrease width in pixels per frame</td>
 	</tr>
 	<tr>
-		<td>yShrink</td>
+		<td>yShrink (int)</td>
 		<td>Rate to decrease height in pixels per frame</td>
 	</tr>
 </table>
@@ -304,18 +317,18 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>type</td>
-		<td>.SwitchArea</td>
+		<td>SwitchArea</td>
 	</tr>
 	<tr>
-		<td>color</td>
+		<td>color (string)</td>
 		<td>One of TRANSLUCENT_BLUE, TRANSLUCENT_GREEN,
 			TRANSLUCENT_ORANGE, TRANSLUCENT_PINK, TRANSLUCENT_RED,
 			or TRANSLUCENT_YELLOW
 			<br>The color is usually chosen to match the Switch
 			Rectangles which this is paired with</td>
 	<tr>
-		<td>key</td>
-		<td>String value used to pair this with Switch Rectangles</td>
+		<td>key (string)</td>
+		<td>Value used to pair this with Switch Rectangles</td>
 	</tr>
 </table>
 
@@ -324,7 +337,7 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	
 ```
 {
-	"type": ".GrowArea",
+	"type": "GrowArea",
 	"x": 0,
 	"y": 430,
 	"width": 20,
@@ -349,10 +362,10 @@ invisible otherwise and always intangible.
 	</tr>
 	<tr>
 		<td>type</td>
-		<td>.HintRectangle</td>
+		<td>HintRectangle</td>
 	</tr>
 	<tr>
-		<td>color</td>
+		<td>color (string)</td>
 		<td>One of BLACK, BLUE, GRAY, GREEN, ORANGE, RED, PLAYER (dark
 			blue usually for the player), TRANSLUCENT_BLUE,
 			TRANSLUCENT_GREEN, TRANSLUCENT_ORANGE, TRANSLUCENT_PINK,
@@ -367,7 +380,7 @@ invisible otherwise and always intangible.
 	
 ```
 {
-	"type": ".HintRectangle",
+	"type": "HintRectangle",
 	"x": 440,
 	"y": 460,
 	"width": 30,
@@ -431,12 +444,12 @@ width/height options.
 	
 ```
 {
-	"type": ".MovingRectangle",
+	"type": "MovingRectangle",
 	...
 	"attachments": [
 		{
 			"area": {
-				"type": ".GrowArea",
+				"type": "GrowArea",
 				"width": 60,
 				"xGrowth": 1,
 				"yGrowth": 0
@@ -445,7 +458,7 @@ width/height options.
 		},
 		{
 			"area": {
-				"type": ".ShrinkArea",
+				"type": "ShrinkArea",
 				"height": 10,
 				"xShrink": 1,
 				"yShrink": 0
