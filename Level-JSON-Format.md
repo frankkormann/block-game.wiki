@@ -3,7 +3,7 @@ to experience the puzzles as they were intended, play the game before reading.
 
 ___
 
-See `level_demo.json` for an example level that creates every type of rectangle.
+See `level_demo.json` for an example level that creates every type of Rectangle.
 
 <b>Note:</b> All level data and associated recordings is loaded from Java
 resources. In this document, "path" refers to a resource path which can
@@ -31,15 +31,14 @@ bigger to accommodate its title bar and other decorations.
 	</tr>
 </table>
 
-<details>
+<details open>
 	<summary>Example</summary>
-	
+
 ```
 {
 	"name": "Hello World!",
 	"width": 800,
 	"height": 500,
-	"solution": "/solution.rec",
 	...
 }
 ```
@@ -47,23 +46,68 @@ bigger to accommodate its title bar and other decorations.
 
 ### Optional fields
 
-`solution`: path to a recording file which will be used to replay the puzzle's
-solution.
+<table>
+	<tr>
+		<td>solution</td>
+		<td>Path to a recording file which will be used to replay the puzzle's
+solution</td>
+	</tr>
+	<tr>
+		<td>popup</td>
+		<td>Message to display in a popup dialog box when the level is loaded
+			for the first time</td>
+	</tr>
+	<tr>
+		<td>storeValues</td>
+		<td>Mapping of string names to string values to store in the game's
+			savedata</td>
+	</tr>
+</table>
 
-`newTitle`: path to the level to use as the title screen.
+There are a few savedata values which are used by other parts of the game:
 
-`popup`: message to display in a popup dialog box when the level is loaded for
-the first time.
+<table>
+	<tr>
+		<td>title_screen</td>
+		<td>Path of level to load as a title screen when the game starts</td>
+	</tr>
+	<tr>
+		<td>level_select_unlocked</td>
+		<td>If "true", the Level Select menu will be available</td>
+	</tr>
+	<tr>
+		<td>game_complete</td>
+		<td>If "true", all levels will be unlocked in the Level Select menu</td>
+	</tr>
+</table>
+
+<details open>
+	<summary>Example</summary>
+
+```
+{
+	...
+	"solution": "/solution.rec",
+	"storeValues": {
+		"name1": "value1",
+		"name2": "value2",
+		...
+	},
+	"popup": "Hello!",
+	...
+}
+```
+</details>
 
 ### Rectangles
 
-A level's rectangles are declared in the `movingRectangles`, `walls`, `areas`,
-and `hints` fields. Each of these fields corresponds to a list of rectangle
-objects of its type.
+A level's Rectangles are declared in the `movingRectangles`, `walls`, `areas`,
+and `hints` fields. Each of these fields is a list of Rectangle objects of that
+type.
 
-<details>
+<details open>
 	<summary>Example</summary>
-	
+
 ```
 {
 	...
@@ -83,26 +127,26 @@ objects of its type.
 ```
 </details>
 
-Every rectangle must fill the `type`, `x`, `y`, `width`, and `height` fields
-Additionally, it must contain data for any unique attributes listed below. This
-data corresponds to the values taken by a rectangle's `@JsonCreator` constructor.
+Every Rectangle must have `type`, `x`, `y`, `width`, and `height` fields unless
+a particular type says otherwise. Additionally, it must contain data for any
+unique attributes listed below.
 
-**Note:** (0, 0) is at the top left corner of the window. Each rectangle's
-(x, y) position is the top left corner of that rectangle. Accordingly, the
+**Note:** (0, 0) is at the top left corner of the window. Each Rectangle's
+(x, y) position is the top left corner of that Rectangle. Accordingly, the
 direction of increasing *y* is downwards.
 
-Areas are special rectangles that apply an effect to all Moving Rectangles that
+Areas are special Rectangles that apply an effect to all Moving Rectangles that
 are touching them.
 
 Switch Rectangles and Switch Areas are paired by their key. Whenever a Switch
 Area has a Moving Rectangle inside it, all Switch Rectangles that shares its key
 will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 
-<p align="center"><b>All rectangles</b></p>
+<p align="center"><b>All Rectangles</b></p>
 <table>
 	<tr>
 		<td>type (string)</td>
-		<td>Identifier for type of rectangle</td>
+		<td>Identifier for type of Rectangle</td>
 	</tr>
 	<tr>
 		<td>x (int)</td>
@@ -137,13 +181,29 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	<tr>
 		<td>color (string)</td>
 		<td>One of BLACK, BLUE, GRAY, GREEN, ORANGE, RED, or PLAYER
-			(dark blue usually used for a controllable rectangle)</td>
+			(dark blue usually used for a controllable Rectangle)</td>
 	</tr>
 	<tr>
 		<td>controlledByPlayer (boolean)</td>
 		<td>(Optional) Set to "true" to enable player control</td>
 	</tr>
 </table>
+
+<p align="center"><b>Ghost Rectangle</b></p>
+<table>
+	<tr>
+		<td><i>Description</i></td>
+		<td>Moving Rectangle that does not interact with the top, left, or
+			right window edges
+			<br><b>Inherits all non-type properties from Moving
+			Rectangle</b></td>
+	</tr>
+	<tr>
+		<td>type</td>
+		<td>GhostRectangle</td>
+	</tr>
+</table>
+
 <p align="center"><b>Switch Rectangle</b></p>
 <table>
 	<tr>
@@ -151,7 +211,7 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 		<td>Moving Rectangle that can have its collision with other
 			Moving Rectangles turned on or off
 			<br><b>Inherits all non-type properties from Moving
-			Rectangle (see above)</b></td>
+			Rectangle</b></td>
 	</tr>
 	<tr>
 		<td>type</td>
@@ -163,9 +223,9 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 </table>
 
-<details>
+<details open>
 	<summary>Example</summary>
-	
+
 ```
 {
 	"type": "MovingRectangle",
@@ -203,9 +263,9 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 </table>
 
-<details>
+<details open>
 	<summary>Example</summary>
-	
+
 ```
 {
 	"type": "WallRectangle",
@@ -224,13 +284,26 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 <table>
 	<tr>
 		<td><i>Description</i></td>
-		<td>Disables Moving Rectangle's gravity while touching</td>
+		<td>Disables Moving Rectangles' gravity while they are touching this</td>
 	</tr>
 	<tr>
 		<td>type</td>
 		<td>AntigravityArea</td>
 	</tr>
 </table>
+
+<p align="center"><b>Jump Area</b></p>
+<table>
+	<tr>
+		<td><i>Description</i></td>
+		<td>Allows the player to jump as long as they are within this</td>
+	</tr>
+	<tr>
+		<td>type</td>
+		<td>JumpArea</td>
+	</tr>
+</table>
+
 <p align="center"><b>Goal Area</b></p>
 <table>
 	<tr>
@@ -244,14 +317,23 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>nextLevel (string)</td>
-		<td>Path to the next level's JSON</td>
+		<td>Path to the next level's JSON
+			<br>If the string begins with a "$", it will be interpreted as a
+			name in the name-value pairs in the game's savedata, and the actual
+			path will be the value in that pair</td>
 	</tr>
 	<tr>
 		<td>hasParticles (boolean)</td>
 		<td>Whether to display a particle explosion and sound effect on
 			level completion</td>
 	</tr>
+		<tr>
+		<td>special (boolean)</td>
+		<td>(Optional) Set to "true" to mark this as leading to a hidden exit
+			</td>
+	</tr>
 </table>
+
 <p align="center"><b>Grow Area</b></p>
 <table>
 	<tr>
@@ -272,6 +354,7 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 		<td>Rate to increase height in pixels/frame</td>
 	</tr>
 </table>
+
 <p align="center"><b>Image Area</b></p>
 <table>
 	<tr>
@@ -289,11 +372,28 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 	<tr>
 		<td>imitatedArea (Area)</td>
-		<td>Area object which this will imitate the effects of. The
-			imitated Area does not need x, y, width, or height
-			values.</td>
+		<td>Area object which this will copy the effects of. The imitated
+			Area does not need x, y, width, or height values.</td>
 	</tr>
 </table>
+
+<p align="center"><b>Revealing Area</b></p>
+<table>
+	<tr>
+		<td><i>Description</i></td>
+		<td>Add another Area to the level when the player touches this for the
+			first time</td>
+	</tr>
+	<tr>
+		<td>type</td>
+		<td>RevealingArea</td>
+	</tr>
+	<tr>
+		<td>area (Area)</td>
+		<td>Area object which this reveals</td>
+	</tr>
+</table>
+
 <p align="center"><b>Shrink Area</b></p>
 <table>
 	<tr>
@@ -314,6 +414,7 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 		<td>Rate to decrease height in pixels per frame</td>
 	</tr>
 </table>
+
 <p align="center"><b>Switch Area</b></p>
 <table>
 	<tr>
@@ -337,9 +438,9 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 	</tr>
 </table>
 
-<details>
+<details open>
 	<summary>Example</summary>
-	
+
 ```
 {
 	"type": "GrowArea",
@@ -355,7 +456,7 @@ will be enabled. Otherwise, all those Switch Rectangles will be disabled.
 
 #### hints
 
-These rectangles become visible when the player requests a hint. They are
+These Rectangles become visible when the player requests a hint. They are
 invisible otherwise and always intangible.
 
 <p align="center"><b>Hint Rectangle</b></p>
@@ -380,9 +481,9 @@ invisible otherwise and always intangible.
 	</tr>
 </table>
 
-<details>
+<details open>
 	<summary>Example</summary>
-	
+
 ```
 {
 	"type": "HintRectangle",
@@ -395,15 +496,15 @@ invisible otherwise and always intangible.
 ```
 </details>
 
-### Attaching areas to rectangles
+### Attaching areas to Rectangles
 
 Rectangles can optionally have an `attachments` field that corresponds to areas
-which should remain stuck to the rectangle as it moves. Each attachment object
+which should remain stuck to the Rectangle as it moves. Each attachment object
 requires an `area` field with an area object and an `options` field that
 describes how the area is attached.
 
 Attached areas do not need to include fields for their `x` and `y` position
-because these will be inherited from the rectangle. If a width/height option is
+because these will be inherited from the Rectangle. If a width/height option is
 used, the area similarly does not need to include a field for its `width` and/or
 `height`.
 
@@ -415,19 +516,19 @@ width/height options.
 <table>
 	<tr>
 		<td>GLUED_NORTH</td>
-		<td>Area remains stuck on top of the rectangle</td>
+		<td>Area remains stuck on top of the Rectangle</td>
 	</tr>
 	<tr>
 		<td>GLUED_SOUTH</td>
-		<td>Area remains stuck on the bottom  of the rectangle</td>
+		<td>Area remains stuck on the bottom  of the Rectangle</td>
 	</tr>
 	<tr>
 		<td>GLUED_WEST</td>
-		<td>Area remains stuck to the left of of the rectangle</td>
+		<td>Area remains stuck to the left of of the Rectangle</td>
 	</tr>
 	<tr>
 		<td>GLUED_EAST</td>
-		<td>Area remains stuck to the right of the rectangle</td>
+		<td>Area remains stuck to the right of the Rectangle</td>
 	</tr>
 </table>
 
@@ -436,17 +537,17 @@ width/height options.
 <table>
 	<tr>
 		<td>SAME_WIDTH</td>
-		<td>Area will keep its width equal to the rectangle's width</td>
+		<td>Area will keep its width equal to the Rectangle's width</td>
 	</tr>
 	<tr>
 		<td>SAME_HEIGHT</td>
-		<td>Area will keep its height equal to the rectangle's height</td>
+		<td>Area will keep its height equal to the Rectangle's height</td>
 	</tr>
 </table>
 
-<details>
+<details open>
 	<summary>Example</summary>
-	
+
 ```
 {
 	"type": "MovingRectangle",
