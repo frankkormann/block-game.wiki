@@ -33,3 +33,9 @@ You must also create a `level_select_index.json` file as described in
 Any extra files referred to by levels, such as solution recordings or images,
 must also be included in the `zip`. When referring to these files, all paths are
 relative to the `zip`'s root.
+
+### Loading a level pack
+
+Pass the path to the `zip` file as a command-line argument when running the game.
+For example, if your level pack is located at `C:\MyLevels.zip`, run
+`"resizer 1.0.jar" C:\MyLevels.zip`.
