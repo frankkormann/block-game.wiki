@@ -5,10 +5,8 @@ ___
 
 See `level_demo.json` for an example level that creates every type of Rectangle.
 
-<b>Note:</b> All level data and associated recordings is loaded from Java
-resources. In this document, "path" refers to a resource path which can
-be passed to
-[Class.getResource(String)](https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getResource-java.lang.String-).
+<b>Note:</b> All file paths are relative to the root of the zip file which the
+level was loaded from.
 
 ### Name, width, height
 
@@ -48,17 +46,22 @@ bigger to accommodate its title bar and other decorations.
 
 <table>
 	<tr>
-		<td>solution</td>
-		<td>Path to a recording file which will be used to replay the puzzle's
-solution</td>
+		<td>number (int within [0-63])</td>
+		<td>Level number which is used to track progress in the level select
+			menu</td>
 	</tr>
 	<tr>
-		<td>popup</td>
+		<td>solution (string)</td>
+		<td>Path to a recording file which will be used to replay the puzzle's
+			solution</td>
+	</tr>
+	<tr>
+		<td>popup (string)</td>
 		<td>Message to display in a popup dialog box when the level is loaded
 			for the first time</td>
 	</tr>
 	<tr>
-		<td>storeValues</td>
+		<td>storeValues (map)</td>
 		<td>Mapping of string names to string values to store in the game's
 			savedata</td>
 	</tr>
