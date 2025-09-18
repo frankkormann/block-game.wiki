@@ -9,3 +9,5 @@ This project is split into five packages based on what a class is primarily rela
 - util: miscellaneous utility classes
 
 JSON format for levels: [https://github.com/frankkormann/block-game/wiki/Level-JSON-Format](https://github.com/frankkormann/block-game/wiki/Level-JSON-Format)
+
+Level select index format: https://github.com/frankkormann/block-game/wiki/Leve-select-index-format
