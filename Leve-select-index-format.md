@@ -54,6 +54,20 @@ within the range [0, 63].
 
 ### Full example
 
+This will create a level select menu with this structure:
+
+```
+World 1
+ | 1-1: Level name #1
+ | 1-2: level name #2
+World 2
+ | 2-1: Hello
+ | 2-2: World!
+World 3
+ | 3-1: Creative level name
+ | 3-2: Yet another level
+```
+
 ```
 {
 	"World 1": {
